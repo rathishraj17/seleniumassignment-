@@ -1,0 +1,72 @@
+1. https://vinothqaacademy.com/multiple-windows/
+
+In the above given site click "New Browser window" and focus to the new window
+
+package webpractice;
+
+import java.util.Set;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class WindowshandlingAssignment {
+
+	public static void main(String[] args) {
+		
+		String url = "https://vinothqaacademy.com/multiple-windows/";
+		WebDriver driver = new ChromeDriver();
+		driver.get(url);
+		driver.manage().window().maximize();
+		
+		String parentwindow = driver.getWindowHandle();
+		driver.findElement(By.xpath("//button[contains(text(), 'New Browser Window')]")).click();
+		
+		Set<String> handles = driver.getWindowHandles();
+		
+		for(String handle:handles) {
+			if(!handle.equals(parentwindow)) {
+				driver.switchTo().window(handle);
+				driver.manage().window().maximize();
+				
+			}
+		}
+
+	}
+
+}
+
+
+2. 2. https://vinothqaacademy.com/wait-statement/
+
+Navigate to above site, type into the text box after clicking "Click Me to view textbox" button
+
+package webpractice;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+public class Waitsassignment {
+
+	public Waitsassignment() {
+		
+	
+		WebDriver driver = new ChromeDriver();
+		driver.get("https://vinothqaacademy.com/wait-statement/");
+		driver.manage().window().maximize();
+		
+		WebDriverWait waits = new WebDriverWait(driver, Duration.ofSeconds(10));
+		driver.findElement(By.cssSelector("button[fdprocessedid='6o0s4']")).click();
+		
+		WebElement text = waits.until(ExpectedConditions.visibilityOfElementLocated(By.id("firstname")));
+		text.sendKeys("Hi");
+	}
+
+}
+
